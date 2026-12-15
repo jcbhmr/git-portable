@@ -1,6 +1,8 @@
 {
     "image": "mcr.microsoft.com/devcontainers/base:debian",
     "features": {
-        "ghcr.io/devcontainers/features/nix": {}
+        "ghcr.io/devcontainers/features/nix": {
+            "extraNixConfig": "experimental-features = nix-command flakes"
+        }
     }
 }
