@@ -1,0 +1,15 @@
+name: Build
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_call:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - run: nix-env -iA nixpkgs.meson nixpkgs.ninja nixpkgs.pkg-config nixpkgs.zig nixpkgs.rustup
+      - run: ./build.bash

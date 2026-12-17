@@ -2,7 +2,8 @@
     "image": "mcr.microsoft.com/devcontainers/base:debian",
     "features": {
         "ghcr.io/devcontainers/features/nix": {
-            "extraNixConfig": "experimental-features = nix-command flakes"
+            "extraNixConfig": "experimental-features = nix-command flakes",
+            "packages": "meson,ninja,pkg-config,zig,rustc"
         }
     }
 }

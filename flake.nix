@@ -11,32 +11,19 @@
     let
       pkgs = nixpkgs.legacyPackages.${system};
     in {
-      devShell = pkgs.mkShellNoCC {
+      devShell = pkgs.mkShell {
         packages = with pkgs; [
-          gnumake
+          bash
+          meson
           ninja
+          pkg-config
           zig
-          curl
-          openssl
-          zlib-ng
-          expat
-          perl
-          python3
-          gettext
+          rustc
+
+          coreutils
           gnugrep
           gnused
           gawk
-          coreutils
-          openssh
-          pcre2
-          libiconv
-          pkg-config
-          glib
-          libsecret
-          gzip
-          sysctl
-          cargo
-          rustc
         ];
       };
     });
