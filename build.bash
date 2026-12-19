@@ -1,4 +1,4 @@
-#!/usr/bin/env -S nix shell nixpkgs#bash nixpkgs#meson nixpkgs#zig nixpkgs#rustup -c bash
+#!/usr/bin/env -S nix shell nixpkgs#bash nixpkgs#meson nixpkgs#zig nixpkgs#rustup nixpkgs#curl nixpkgs#expat nixpkgs#iconv nixpkgs#pcre2 nixpkgs -c bash
 set -euxo pipefail
 script_path=$(realpath "${BASH_SOURCE[0]}")
 script_dir=$(dirname "$script_path")
@@ -14,10 +14,10 @@ main() {
         aarch64-apple-darwin
     local targets=(
         x86_64-linux-gnu
-        x86_64-linux-musl
-        aarch64-linux-gnu
-        aarch64-linux-musl
-        aarch64-macos
+        # x86_64-linux-musl
+        # aarch64-linux-gnu
+        # aarch64-linux-musl
+        # aarch64-macos
     )
     for t in "${targets[@]}"; do
         (
