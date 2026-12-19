@@ -11,5 +11,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v32
-      - run: nix-env -iA nixpkgs.meson nixpkgs.ninja nixpkgs.pkg-config nixpkgs.zig nixpkgs.rustup
-      - run: ./build.bash
+      - run: nix develop --command ./build.bash
