@@ -34,7 +34,7 @@ jobs:
           - ubuntu-22.04 # EOL 01 Jun 2027
           - ubuntu-22.04-arm # EOL 01 Jun 2027
     runs-on: ${{ matrix.os }}
-    image: alpine:3.22 # EOL 01 May 2027
+    container: alpine:3.22 # EOL 01 May 2027
     steps:
       - run: apk add --no-cache bash coreutils llvm ninja-build git perl python3 rustup meson curl tar
       - run: git clone --branch v2.98.0-rc2 --depth 1 https://git.kernel.org/pub/scm/git/git.git .
