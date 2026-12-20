@@ -7,8 +7,43 @@ on:
   workflow_call:
 jobs:
   build:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os:
+          - ubuntu-22.04 # EOL 01 Jun 2027
+          - ubuntu-22.04-arm # EOL 01 Jun 2027
+          - macos-15-intel # EOL unknown
+          - macos-15 # EOL unknown
+    runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v32
-      - run: nix develop --command ./build.bash
+      - run: sudo apt-get install -y meson
+      - run: git clone --depth 1 https://git.kernel.org/pub/scm/git/git.git
+      - run: meson setup -Druntime_prefix=true build
+      - run: meson compile -C build
+      - run: meson install -C build --dest-dir dest
+      - run: tar -czf build/dest.tar.gz -C build/dest
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.os }}
+          path: build/dest.tar.gz
+          archive: false
+  build-musl:
+    strategy:
+      matrix:
+        os:
+          - ubuntu-22.04 # EOL 01 Jun 2027
+          - ubuntu-22.04-arm # EOL 01 Jun 2027
+    runs-on: ${{ matrix.os }}
+    image: alpine:3.22 # EOL 01 May 2027
+    steps:
+      - run: apk add --no-cache bash coreutils llvm ninja-build git perl python3 rustup meson curl tar
+      - run: git clone --depth 1 https://git.kernel.org/pub/scm/git/git.git
+      - run: meson setup -Druntime_prefix=true build
+      - run: meson compile -C build
+      - run: meson install -C build --dest-dir dest
+      - run: tar -czf build/dest.tar.gz -C build/dest
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.os }}-alpine:3.22 # EOL 01 May 2027
+          path: build/dest.tar.gz
+          archive: false

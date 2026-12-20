@@ -1,4 +1,4 @@
-#!/usr/bin/env -S nix shell nixpkgs#bash nixpkgs#meson nixpkgs#zig nixpkgs#rustup nixpkgs#curl nixpkgs#expat nixpkgs#iconv nixpkgs#pcre2 nixpkgs -c bash
+#!/usr/bin/env -S nix shell nixpkgs#bash nixpkgs#meson nixpkgs#zig nixpkgs#rustup nixpkgs#curl nixpkgs#expat nixpkgs#iconv nixpkgs#pcre2 nixpkgs#openssl nixpkgs#zlib-ng nixpkgs#pkg-config -c bash
 set -euxo pipefail
 script_path=$(realpath "${BASH_SOURCE[0]}")
 script_dir=$(dirname "$script_path")
