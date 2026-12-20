@@ -15,10 +15,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - run: sudo apt-get install -y meson
-      - run: git clone --branch v2.98.0-rc2 --depth 1 https://git.kernel.org/pub/scm/git/git.git .
+      - run: git clone --branch v2.98.0-rc2 --depth 1 --recurse-submodules --shallow-submodules https://git.kernel.org/pub/scm/git/git.git .
       - run: meson setup -Druntime_prefix=true build
       - run: meson compile -C build
-      - run: meson install -C build --dest-dir dest
+      - run: meson install -C build --destdir dest
       - run: tar -czf build/dest.tar.gz -C build/dest
       - uses: actions/upload-artifact@v7
         with:
@@ -34,10 +34,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - run: brew install -y meson
-      - run: git clone --branch v2.98.0-rc2 --depth 1 https://git.kernel.org/pub/scm/git/git.git .
+      - run: git clone --branch v2.98.0-rc2 --depth 1 --recurse-submodules --shallow-submodules https://git.kernel.org/pub/scm/git/git.git .
       - run: meson setup -Druntime_prefix=true build
       - run: meson compile -C build
-      - run: meson install -C build --dest-dir dest
+      - run: meson install -C build --destdir dest
       - run: tar -czf build/dest.tar.gz -C build/dest
       - uses: actions/upload-artifact@v7
         with:
@@ -53,11 +53,11 @@ jobs:
     runs-on: ${{ matrix.os }}
     container: alpine:3.22 # EOL 01 May 2027
     steps:
-      - run: apk add --no-cache bash coreutils clang23 ninja-build git perl python3 rustup meson curl tar
-      - run: git clone --branch v2.98.0-rc2 --depth 1 https://git.kernel.org/pub/scm/git/git.git .
+      - run: apk add --no-cache bash coreutils clang20 ninja-build git perl python3 rust cargo meson curl tar
+      - run: git clone --branch v2.98.0-rc2 --depth 1 --recurse-submodules --shallow-submodules https://git.kernel.org/pub/scm/git/git.git .
       - run: meson setup -Druntime_prefix=true build
       - run: meson compile -C build
-      - run: meson install -C build --dest-dir dest
+      - run: meson install -C build --destdir dest
       - run: tar -czf build/dest.tar.gz -C build/dest
       - uses: actions/upload-artifact@v7
         with:
