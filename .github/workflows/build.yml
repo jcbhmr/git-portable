@@ -22,9 +22,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: true
-      - run: ./build.bash ${{ matrix.cross }}
+      - run: make ${{ matrix.cross }}
       - uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.cross }}
-          path: git-portable-*.zip
+          name: ${{ matrix.cross }}.zip
+          path: target/${{ matrix.cross }}/dest.zip
           archive: false
