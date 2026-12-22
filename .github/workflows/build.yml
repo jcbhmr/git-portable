@@ -10,8 +10,8 @@ jobs:
     strategy:
       matrix:
         include:
-          - { os: ubuntu-latest, image: ghcr.io/freebsd/freebsd-toolchain:15.2 }
-          - { os: ubuntu-latest-arm, image: ghcr.io/freebsd/freebsd-toolchain:15.2 }
+          - { os: ubuntu-latest, image: frensing/tiny-greeter }
+          # - { os: ubuntu-latest-arm, image: frensing/tiny-greeter }
     runs-on: ${{ matrix.os }}
     container: ${{ matrix.image }}
     steps:
