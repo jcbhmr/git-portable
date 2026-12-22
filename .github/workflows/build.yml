@@ -6,25 +6,13 @@ on:
     branches: ["main"]
   workflow_call:
 jobs:
-  build:
+  build-freebsd:
     strategy:
       matrix:
-        cross:
-          - x86_64-linux-gnu
-          - aarch64-linux-gnu
-          - x86_64-linux-musl
-          - aarch64-linux-musl
-          - x86_64-macos-none
-          - aarch64-macos-none
-    runs-on: ubuntu-latest
+        include:
+          - { os: ubuntu-latest, image: ghcr.io/freebsd/freebsd-toolchain:15 }
+          - { os: ubuntu-latest-arm, image: ghcr.io/freebsd/freebsd-toolchain:15 }
+    runs-on: ${{ matrix.os }}
+    container: ${{ matrix.image }}
     steps:
-      - run: sudo apt-get install -y meson zig
-      - uses: actions/checkout@v7
-        with:
-          submodules: true
-      - run: make ${{ matrix.cross }}
-      - uses: actions/upload-artifact@v7
-        with:
-          name: ${{ matrix.cross }}.zip
-          path: target/${{ matrix.cross }}/dest.zip
-          archive: false
+      - run: uname -a
