@@ -20,8 +20,9 @@ class Target(enum.StrEnum):
     X86_64_UNKNOWN_LINUX_MUSL = "x86_64-unknown-linux-musl"
 
 @app.command()
-def build(target: Target) -> None:
-    subprocess.run(["conan", "--version"])
+def build(target: Target = Target.X86_64_UNKNOWN_LINUX_MUSL) -> None:
+    print(target)
+    subprocess.run(["conan", "--version"], check=True)
 
 if __name__ == "main":
     app()

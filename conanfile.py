@@ -3,6 +3,7 @@ import conan.errors
 import conan.tools.files
 import conan.tools.layout
 import conan.tools.meson
+import conan.tools.gnu
 
 
 class Git(conan.ConanFile):
@@ -16,20 +17,30 @@ class Git(conan.ConanFile):
         if self.settings.os == "Windows":
             raise conan.errors.ConanInvalidConfiguration("Windows not supported")
 
+    def build_requirements(self):
+        self.tool_requires("meson/[*]")
+        self.tool_requires("ninja/[*]")
+        self.tool_requires("pkgconf/[*]")
+
+    def requirements(self):
+        self.requires("zlib-ng/[*]")
+        self.requires("openssl/[>=3 <4]") # libcurl
+        self.requires("libcurl/[*]")
+        self.requires("expat/[*]")
+        self.requires("pcre2/[*]")
+
     def source(self):
         conan.tools.files.get(self, f"https://www.kernel.org/pub/software/scm/git/git-{self.version}.tar.gz", strip_root=True)
 
-    def build_requirements(self):
-        self.tool_requires("meson")
-        self.tool_requires("ninja")
-        self.tool_requires("pkgconf")
+    def layout(self):
+        conan.tools.layout.basic_layout(self)
 
-    def requirements(self):
-        self.requires("zlib")
-        self.requires("openssl")
-        self.requires("libcurl")
-        self.requires("expat")
-        self.requires("pcre2")
+    # def generate(self):
+    #     pc = conan.tools.gnu.PkgConfigDeps(self)
+    #     pc.generate()
+    #     tc = conan.tools.meson.MesonToolchain(self)
+    #     tc.generate()
+    generators = ("PkgConfigDeps", "MesonToolchain")
 
     def build(self):
         meson = conan.tools.meson.Meson(self)
