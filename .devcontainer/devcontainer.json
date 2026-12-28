@@ -1,10 +1,13 @@
 {
-    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "image": "mcr.microsoft.com/devcontainers/base:debian",
     "features": {
         "ghcr.io/devcontainers/features/rust": {
             "profile": "minimal",
             "targets": "x86_64-unknown-linux-gnu,x86_64-unknown-linux-musl,aarch64-unknown-linux-gnu,aarch64-unknown-linux-musl,x86_64-apple-darwin,aarch64-apple-darwin"
         }
     },
-    "onCreateCommand": "sudo apt update && sudo apt install -y meson zig && sudo rm -rf /var/lib/apt/lists/*"
+    "onCreateCommand": {
+        "1": "sudo bash -c \"$(wget -O - https://apt.llvm.org/llvm.sh)\" bash 23 && sudo rm -rf /var/lib/apt/lists/*",
+        "2": "curl -LsSf https://astral.sh/uv/install.sh | sh && uv tool install conan && uv tool install meson"
+    }
 }

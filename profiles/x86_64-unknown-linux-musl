@@ -1,0 +1,11 @@
+[settings]
+arch=x86_64
+os=Linux
+compiler=clang
+compiler.version=23
+build_type=Release
+
+[buildenv]
+CC='clang-23 --target=x86_64-unknown-linux-musl'
+CXX='clang++-23 --target=x86_64-unknown-linux-musl'
+RUSTC='rustc --target=x86_64-unknown-linux-musl'
