@@ -2,30 +2,26 @@
 # /// script
 # requires-python = ">=3.15"
 # dependencies = [
-#   "typer",
+#   "cyclopts",
 # ]
 # ///
+import cyclopts
 import enum
 import functools
 import os
 import pathlib
 import subprocess
 import sys
-import typer
 import typing
-
-app = typer.Typer()
 
 class Target(enum.StrEnum):
     X86_64_UNKNOWN_LINUX_MUSL = "x86_64-unknown-linux-musl"
+    AARCH64_UNKNOWN_LINUX_MUSL = "aarch64-unknown-linux-musl"
 
-@app.command()
-def build(target: Target = Target.X86_64_UNKNOWN_LINUX_MUSL) -> None:
-    print(target)
-    subprocess.run(["conan", "--version"], check=True)
+def main(target: Target) -> None:
+    subprocess.run(["conan", "create", ".", "--build=missing"], check=True)
 
-if __name__ == "main":
-    app()
+cyclopts.run(main)
 
 # apt_pkgs=(
 #     libz-dev

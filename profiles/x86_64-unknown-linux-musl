@@ -6,6 +6,7 @@ compiler.version=23
 build_type=Release
 
 [buildenv]
-CC='clang-23 --target=x86_64-unknown-linux-musl'
-CXX='clang++-23 --target=x86_64-unknown-linux-musl'
+CC='clang --target=x86_64-unknown-linux-musl'
+CXX='clang++ --target=x86_64-unknown-linux-musl'
+LD='ld.lld'
 RUSTC='rustc --target=x86_64-unknown-linux-musl'
